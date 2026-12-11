@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoLens | Every repository has a story</title>
+  <meta name="description" content="RepoLens reads any public GitHub repository and explains, in plain language, what it does, how it was built, how its parts connect and how it changed. Made for beginners, students, teachers, hobbyists and professionals by Team Scubatronics, Lahore.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1124'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-weight='700' font-size='19' text-anchor='middle' fill='%23d48aa6'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/pages.js"></script>
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- 1. Full-screen opening: the tagline over one big changing word -->
+    <section class="stage" aria-label="RepoLens">
+      <div class="stage-word" aria-hidden="true"><span class="big-word" id="big-word">READ</span></div>
+      <div class="stage-copy">
+        <h1 class="hero-title">
+          <span class="t-serif">Every repository</span>
+          <span class="t-italic">has a story.</span>
+          <span class="t-sans">We help you read it.</span>
+        </h1>
+        <a class="btn btn-rose" href="#start">Start with a link</a>
+      </div>
+      <div class="word-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Read it</span><span>Trace it</span><span>Compare it</span><span>Learn it</span><span>Teach it</span>
+          <span>Read it</span><span>Trace it</span><span>Compare it</span><span>Learn it</span><span>Teach it</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Start: paste a link -->
+    <section class="section start" id="start">
+      <div class="wrap start-grid">
+        <div>
+          <p class="kicker">Start here</p>
+          <h2 class="serif-h">Paste a link.<br>Get the whole picture.</h2>
+        </div>
+        <div>
+          <p class="plain">Every project on GitHub has a web address, like <code>github.com/someone/project</code>. Copy that address from your browser and paste it below. RepoLens reads the project for you and opens it, ready to explore. You don’t need an account, and nothing is changed in the project.</p>
+          <form class="repo-check" id="repo-form" novalidate>
+            <label class="sr-only" for="repo-url">GitHub repository link</label>
+            <div class="repo-check-row">
+              <input id="repo-url" name="repo" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repository" aria-describedby="repo-validity">
+              <button class="btn btn-primary" type="submit">Explore</button>
+            </div>
+            <div class="validity" id="repo-validity" aria-live="polite"><span>We check the link as you type, and tell you if it can be opened.</span></div>
+          </form>
+          <div class="samples" id="samples"><span>Or try an example:</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. What RepoLens is, and why we built it -->
+    <section class="section about-band" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="kicker">What RepoLens is</p>
+          <h2 class="serif-h">A guide to code<br>someone else wrote.</h2>
+        </div>
+        <div class="about-body">
+          <p>A <strong>repository</strong> (or “repo”) is a project’s folder on GitHub. It holds the code, and also every change ever made to it, saved as <strong>commits</strong>. That history is incredibly useful, but when you open a repository for the first time you only see a wall of folders and short messages. It is hard to tell what the project does, where it starts, or why it looks the way it does.</p>
+          <p>RepoLens reads all of it for you and explains it in plain language. It tells you what the project is for, which tools it was built with, how its files depend on each other, when each feature was added and who worked on it. When you have a question, you can ask <strong>Iris</strong>, our assistant. Every answer shows the commit or file it came from, so you can check it yourself.</p>
+          <div class="mission">
+            <p class="kicker">Our mission</p>
+            <p class="mission-text">To make every repository readable for the next student, teacher or maker who opens GitHub and feels lost, and to always show the evidence instead of guessing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The tools, explained for a beginner -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <p class="kicker">What you can do here</p>
+        <h2 class="serif-h">Four questions, one link.</h2>
+        <p class="section-lede">Once a repository is open, RepoLens answers the four questions everyone asks about a new project. Each one has its own page, so you can go step by step.</p>
+
+        <article class="feature-row reveal">
+          <div>
+            <p class="feat-no">No. 01</p>
+            <h3 class="feat-title">What is this project?</h3>
+            <p class="feat-text">The <strong>Snapshot</strong> is your first stop. It reads the project’s description (the README file) and its settings files, then tells you in one sentence what kind of project it is, for example a website, an app or an Arduino robot. It lists the languages and tools it was built with, shows which file the program starts from, and checks whether the project explains how to install and run it.</p>
+            <a class="feat-link" href="explore.html#overview">Open the Snapshot</a>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-grid">
+              <div class="scr-box"><span class="scr-label">Files</span><span class="scr-big">128</span></div>
+              <div class="scr-box"><span class="scr-label">Commits</span><span class="scr-big">342</span></div>
+              <div class="scr-box"><span class="scr-label">Branches</span><span class="scr-big">7</span></div>
+              <div class="scr-box wide"><span class="scr-label">Language mix</span><span class="scr-bar"><i style="width:58%;background:#d48aa6"></i><i style="width:24%;background:#8fa6d6"></i><i style="width:12%;background:#c3b5e0"></i><i style="width:6%;background:#5d6f99"></i></span></div>
+              <div class="scr-box wide"><span class="scr-label">Docs health</span><span class="scr-big">72<small>/100</small></span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-row flip reveal">
+          <div>
+            <p class="feat-no">No. 02</p>
+            <h3 class="feat-title">How did it grow?</h3>
+            <p class="feat-text">The <strong>Story</strong> turns hundreds of commits into a short history you can read in a few minutes. It starts with the very first commit, then groups the work into chapters, such as “building the API” or “fixing bugs”. You can also type the name of a feature, like “login”, and RepoLens finds the commit where it first appeared.</p>
+            <a class="feat-link" href="explore.html#story">Read a project’s story</a>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <ol class="scr-timeline">
+              <li><span>Chapter 1</span>Setting up the project</li>
+              <li><span>Chapter 2</span>Building the API</li>
+              <li><span>Chapter 3</span>New features in the front end</li>
+              <li class="now"><span>Latest</span>Fixing bugs before release</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="feature-row reveal">
+          <div>
+            <p class="feat-no">No. 03</p>
+            <h3 class="feat-title">What changed, and when?</h3>
+            <p class="feat-text">The <strong>History</strong> draws every commit as a map. Each coloured line is a <strong>branch</strong>, a separate line of work, and lines join where work was <strong>merged</strong>. Click any commit to see who made it, when, which files changed and what it did, in plain English. You can search, filter by person or date, compare two versions, and even browse the project exactly as it looked on any day.</p>
+            <a class="feat-link" href="explore.html#history">See the history</a>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <svg class="scr-graph" viewBox="0 0 400 220">
+              <path d="M40 200 V20" stroke="#d48aa6" stroke-width="5" fill="none"/>
+              <path d="M40 170 C40 150 120 150 120 130 V80 C120 60 40 60 40 40" stroke="#8fa6d6" stroke-width="5" fill="none"/>
+              <path d="M40 120 C40 105 200 105 200 90 V70 C200 55 40 55 40 40" stroke="#c3b5e0" stroke-width="5" fill="none"/>
+              <g fill="#0b1124" stroke="#f8e6ec" stroke-width="4"><circle cx="40" cy="200" r="8"/><circle cx="40" cy="170" r="8"/><circle cx="120" cy="130" r="8"/><circle cx="40" cy="120" r="8"/><circle cx="200" cy="90" r="8"/><circle cx="120" cy="80" r="8"/><circle cx="40" cy="40" r="11"/></g>
+              <g font-family="IBM Plex Sans, sans-serif" font-size="15" fill="#c9d4e8"><text x="230" y="95">feature branch</text><text x="150" y="135">bug fix</text><text x="62" y="45">merge</text></g>
+            </svg>
+          </div>
+        </article>
+
+        <article class="feature-row flip reveal">
+          <div>
+            <p class="feat-no">No. 04</p>
+            <h3 class="feat-title">How does it fit together?</h3>
+            <p class="feat-text">Big projects are split into many files that use each other. The <strong>Dependency map</strong> draws those connections, so you can see which part relies on which before you change anything. <strong>Insights</strong> show the files that change most and who knows each part best. And if you are stuck, ask <strong>Iris</strong> a question in your own words, such as “when was the login page added?”.</p>
+            <a class="feat-link" href="explore.html#ask">Ask Iris a question</a>
+          </div>
+          <div class="screen screen-chat" aria-hidden="true">
+            <p class="scr-q">When was the login page added?</p>
+            <p class="scr-a">First in commit <b>a41f9c2</b>, “Add login form”, on 12 March. Three later commits changed it.</p>
+            <p class="scr-sign">Iris · answered from Git data</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Who it is for -->
+    <section class="section dusk" id="join">
+      <div class="wrap">
+        <p class="kicker">For everyone</p>
+        <h2 class="serif-h">Pick your role.<br>Get your own tools.</h2>
+        <p class="dusk-lede">An account is free. When you sign up you choose a role, and your dashboard shows the tools that fit it.</p>
+        <div class="role-grid">
+          <article class="role-tile">
+            <h3>Students</h3>
+            <p>Your teacher gives you a class code. Enter it when you sign up and you will see this week’s lesson, your practice task and the quizzes your teacher sets, with instant feedback on every answer.</p>
+            <button class="btn btn-light" type="button" data-open-auth="student">Join as a student</button>
+          </article>
+          <article class="role-tile">
+            <h3>Hobbyists and professionals</h3>
+            <p>Save the repositories you work on, check what a branch adds before you merge it, and follow a simple checklist that turns your GitHub profile into a portfolio people want to look at.</p>
+            <button class="btn btn-light" type="button" data-open-auth="maker">Start your workspace</button>
+          </article>
+          <article class="role-tile">
+            <h3>Teachers</h3>
+            <p>Create a class and share its code. Follow a six-week plan for teaching Git, write quizzes or pick ready-made questions, and see how every student is doing in one place.</p>
+            <button class="btn btn-light" type="button" data-open-auth="teacher">Open Teacher Studio</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Why GitHub -->
+    <section class="section lilac" id="why">
+      <div class="wrap">
+        <p class="kicker">New to GitHub?</p>
+        <h2 class="serif-h">Why put your project<br>on GitHub at all?</h2>
+        <div class="why-grid">
+          <article class="why-card"><h3>Every change is saved</h3><p>Each time you save a version, GitHub keeps it. If the robot stops working after “one small fix”, you can see exactly what changed and go back.</p></article>
+          <article class="why-card"><h3>Everything in one place</h3><p>Code, Arduino sketches, circuit diagrams, 3D models and notes live together in one folder that you can open from any computer.</p></article>
+          <article class="why-card"><h3>A profile people can see</h3><p>Your public projects become a portfolio. Universities, internships and competition judges can see what you have built and how.</p></article>
+          <article class="why-card"><h3>Nothing gets lost</h3><p>If your laptop breaks the night before a deadline, the project is still safe online and ready to download again.</p></article>
+          <article class="why-card"><h3>Teamwork without the mess</h3><p>Each person works on their own branch and joins it in when it is ready, instead of emailing files called final-final-v3.</p></article>
+          <article class="why-card"><h3>Proof of your work</h3><p>Every commit is dated and signed with your name, so anyone can see who built what and when.</p></article>
+        </div>
+        <p class="why-more"><a class="btn btn-primary" href="learn.html">Learn Git step by step in Git Academy</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

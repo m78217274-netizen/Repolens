@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher Studio | RepoLens</title>
+  <meta name="description" content="Teacher Studio: classes with join codes, a six-week Git roadmap, a quiz maker and tracker, and an assignment checker for student repositories.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1a2b'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='19' text-anchor='middle' fill='%23e0a074'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/pages.js"></script>
+</head>
+<body data-page="classroom">
+  <header id="site-header"></header>
+  <main id="main" class="wrap studio">
+    <div class="page-head">
+      <h1>Teacher Studio</h1>
+      <p>Everything you need to teach Git with real repositories: classes your students join with a code, a six-week roadmap, quizzes you write or pick from our bank, and progress you can track.</p>
+      <div id="studio-bar"></div>
+    </div>
+
+    <div class="studio-tabs" role="tablist" aria-label="Teacher Studio">
+      <button role="tab" id="t-classes" aria-controls="classes" aria-selected="true">Classes and students</button>
+      <button role="tab" id="t-roadmap" aria-controls="roadmap" aria-selected="false" tabindex="-1">Course roadmap</button>
+      <button role="tab" id="t-quizzes" aria-controls="quizzes" aria-selected="false" tabindex="-1">Quiz maker</button>
+      <button role="tab" id="t-tracker" aria-controls="tracker" aria-selected="false" tabindex="-1">Quiz tracker</button>
+      <button role="tab" id="t-checker" aria-controls="checker" aria-selected="false" tabindex="-1">Assignment checker</button>
+      <button role="tab" id="t-kit" aria-controls="kit" aria-selected="false" tabindex="-1">Lab activities</button>
+    </div>
+
+    <section id="classes" class="studio-panel" role="tabpanel" aria-labelledby="t-classes"></section>
+    <section id="roadmap" class="studio-panel" role="tabpanel" aria-labelledby="t-roadmap" hidden></section>
+    <section id="quizzes" class="studio-panel" role="tabpanel" aria-labelledby="t-quizzes" hidden></section>
+    <section id="tracker" class="studio-panel" role="tabpanel" aria-labelledby="t-tracker" hidden></section>
+    <section id="checker" class="studio-panel" role="tabpanel" aria-labelledby="t-checker" hidden>
+      <h2>Assignment checker</h2>
+      <p class="muted">Paste student repository links and grade them against your rubric: commit count, active days, contribution balance, message quality and required files.</p>
+      <form class="tool" id="check-form">
+        <div class="field">
+          <label for="repos">Student repositories — one per line, optionally “Name, link”</label>
+          <textarea id="repos" rows="5" placeholder="Ayesha Khan, https://github.com/ayesha/book-store&#10;Team 2, https://github.com/team2/library-app"></textarea>
+          <p class="hint">Public GitHub repositories only. Each one takes a few seconds.</p>
+        </div>
+        <h3>Your rubric</h3>
+        <div class="form-grid">
+          <div><label for="r-commits">Minimum commits</label><input id="r-commits" type="number" min="0" value="10"></div>
+          <div><label for="r-days">Minimum active days</label><input id="r-days" type="number" min="0" value="3"></div>
+          <div><label for="r-people">Expected team size</label><input id="r-people" type="number" min="1" value="1"></div>
+          <div><label for="r-msg">Minimum message score</label><input id="r-msg" type="number" min="0" max="100" value="60"></div>
+          <div><label for="r-deadline">Deadline (optional)</label><input id="r-deadline" type="datetime-local"></div>
+        </div>
+        <fieldset style="border:0;padding:0;margin:1rem 0">
+          <legend style="font-weight:700;font-size:var(--step--1);margin-bottom:0.4rem">Required files</legend>
+          <label style="display:inline-flex;gap:0.4rem;font-weight:400;margin-right:1rem"><input type="checkbox" id="req-readme" checked> README</label>
+          <label style="display:inline-flex;gap:0.4rem;font-weight:400;margin-right:1rem"><input type="checkbox" id="req-gitignore" checked> .gitignore</label>
+          <label style="display:inline-flex;gap:0.4rem;font-weight:400;margin-right:1rem"><input type="checkbox" id="req-tests"> Tests</label>
+          <label style="display:inline-flex;gap:0.4rem;font-weight:400"><input type="checkbox" id="req-license"> LICENSE</label>
+        </fieldset>
+        <button class="btn btn-primary" type="submit">Check repositories</button>
+        <span class="small muted" id="check-status" aria-live="polite"></span>
+      </form>
+      <div id="results"></div>
+    </section>
+
+    <section id="kit" class="studio-panel" role="tabpanel" aria-labelledby="t-kit" hidden>
+      <h2>Lab activities</h2>
+      <p class="muted">Activities that use RepoLens in a lab session. Each one takes about 30 minutes.</p>
+      <div class="audiences" id="kit-list"></div>
+    </section>
+    <p class="small muted studio-note">Prototype: classes, quizzes and results are stored in this browser, so students must sign up on the same computer as you. A shared database is the next step.</p>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>
